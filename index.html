@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="exam.css">
+</head>
+<body>
+    <div class="exam">
+    <h1><center>Exam Pass Fail Predictor</center></h1>
+    <div class="input">      
+    <input type="text" name="" id="name" placeholder="Enter your name">
+
+   <button onclick="exam()">Submit</button>
+   <p id="result"></p>
+   </div>
+    
+    <script>
+        function exam(){
+            var name=document.getElementById("name").value;
+            var marks= Math.floor(Math.random() * 101);
+
+            var resultText="";
+            var resultClass="";
+            if(marks<35){
+                resultText=name+ "has Failed in the exam.";
+                resultClass="Fail";
+            }
+            else {
+                 resultClass="Pass"
+            }
+
+            if(marks>=75){
+                resultText= name+ " has passed with distinction";
+                }
+            else if(marks>=60){
+               resultText= name= " has passed with first class";
+            }
+
+            else if(marks>=50){
+                resultText= name+ " has passed with second class";
+            }
+            else {
+                resultText= name+ " has Passed (Just Passed)";
+            }
+
+        var resultPara=document.getElementById("result");
+        resultPara.innerHTML=resultText;
+        resultPara.className=resultClass;
+
+         }
+    </script>
+    </div>
+
+    
+
+
+</body>
+</html>
